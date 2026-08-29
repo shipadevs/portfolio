@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Artwork & Portfolio</title>
+  <style>
+    :root {
+      --bg-color: #121214;
+      --card-bg: #1e1e24;
+      --card-hover: #282830;
+      --accent-color: #6366f1;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 50px auto;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* Grid Layout */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background-color: var(--card-hover);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-info {
+      padding: 20px;
+    }
+
+    .card-info h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .card-info p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent-color);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    /* Modal / Pop-up Overlay */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 30px;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-size: 30px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .close-btn:hover { color: var(--text-main); }
+
+    .modal-header {
+      margin-bottom: 25px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 15px;
+    }
+
+    .modal-header h2 { font-size: 1.8rem; margin-bottom: 5px; }
+    .modal-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Gallery inside Modal */
+    .render-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .render-item img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .render-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>3D Portfolio</h1>
+    <p>Hard-surface modeling, game assets & 3D art</p>
+  </header>
+
+  <main class="portfolio-grid">
+    
+    <!-- PROJECT 1 -->
+    <div class="card" onclick="openModal('project1')">
+      <img src="images/project1/thumb.png" class="card-thumb" alt="Project 1 Thumbnail">
+      <div class="card-info">
+        <h3>Sci-Fi Weapon Asset</h3>
+        <p>Klik voor alle aanzichten & wireframes</p>
+        <span class="tag">Blender / Substance</span>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 (Kopieer dit blok om extra projecten toe te voegen) -->
+    <div class="card" onclick="openModal('project2')">
+      <img src="images/project2/thumb.png" class="card-thumb" alt="Project 2 Thumbnail">
+      <div class="card-info">
+        <h3>Character Bust</h3>
+        <p>High-poly sculpt & bake test</p>
+        <span class="tag">ZBrush / Blender</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- POP-UP MODAL VOOR PROJECT 1 -->
+  <div id="project1" class="modal" onclick="closeOnBackground(event, 'project1')">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('project1')">&times;</span>
+      
+      <div class="modal-header">
+        <h2>Sci-Fi Weapon Asset</h2>
+        <p>Software: Blender & Substance Painter | Polycount: 14.500 Tris</p>
+      </div>
+
+      <div class="render-gallery">
+        <div class="render-item">
+          <img src="images/project1/beauty.png" alt="Beauty Render">
+          <div class="render-label">Beauty Render (Final)</div>
+        </div>
+        <div class="render-item">
+          <img src="images/project1/back.png" alt="Back View">
+          <div class="render-label">Achterzijde & Details</div>
+        </div>
+        <div class="render-item">
+          <img src="images/project1/wireframe.png" alt="Wireframe">
+          <div class="render-label">Wireframe / Topology</div>
+        </div>
+        <div class="render-item">
+          <img src="images/project1/clay.png" alt="Clay Pass">
+          <div class="render-label">Clay Pass</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP MODAL VOOR PROJECT 2 -->
+  <div id="project2" class="modal" onclick="closeOnBackground(event, 'project2')">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('project2')">&times;</span>
+      
+      <div class="modal-header">
+        <h2>Character Bust</h2>
+        <p>Software: ZBrush & Blender | High-poly Sculpt</p>
+      </div>
+
+      <div class="render-gallery">
+        <div class="render-item">
+          <img src="images/project2/beauty.png" alt="Beauty Render">
+          <div class="render-label">Front Render</div>
+        </div>
+        <div class="render-item">
+          <img src="images/project2/wireframe.png" alt="Wireframe">
+          <div class="render-label">Topology</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+      document.body.style.overflow = 'hidden'; // Voorkomt scrollen van achtergrond
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    function closeOnBackground(event, id) {
+      if (event.target.classList.contains('modal')) {
+        closeModal(id);
+      }
+    }
+  </script>
+
+</body>
+</html>
