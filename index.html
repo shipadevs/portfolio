@@ -3,83 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Artist Portfolio</title>
+  <title>3D Artist & Asset Developer Portfolio</title>
+  
+  <!-- Modern Inter Font & FontAwesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
     :root {
-      --bg-color: #0b0c10;
-      --card-bg: #15161e;
-      --accent: #6366f1;
-      --accent-glow: rgba(99, 102, 241, 0.35);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
+      --bg-main: #090a0f;
+      --card-bg: rgba(21, 23, 33, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      --accent-glow: rgba(99, 102, 241, 0.3);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', sans-serif;
-      background-color: var(--bg-color);
+      background-color: var(--bg-main);
       color: var(--text-main);
-      padding: 60px 20px;
-      line-height: 1.5;
+      padding: 0;
+      margin: 0;
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(at 20% 15%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+        radial-gradient(at 80% 80%, rgba(168, 85, 247, 0.1) 0px, transparent 50%);
+      background-attachment: fixed;
     }
 
+    /* Container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* Header & Hero Section */
     header {
       text-align: center;
-      max-width: 800px;
-      margin: 0 auto 60px auto;
+      padding: 60px 0 40px 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #4ade80;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #22c55e;
     }
 
     header h1 {
-      font-size: 3rem;
-      font-weight: 700;
-      letter-spacing: -1px;
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, #fff 30%, var(--accent));
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 40%, var(--text-muted));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     header p {
       color: var(--text-muted);
-      font-size: 1.15rem;
-      font-weight: 300;
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 30px auto;
+      font-weight: 400;
+    }
+
+    /* Action Buttons */
+    .cta-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: 0 10px 25px -5px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px -5px var(--accent-glow);
+    }
+
+    /* Filter Tabs */
+    .filter-menu {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      border-color: rgba(99, 102, 241, 0.5);
     }
 
     /* Grid Layout */
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
       gap: 30px;
-      max-width: 1400px;
-      margin: 0 auto;
     }
 
-    /* Card Component */
+    /* Cards */
     .card {
-      background-color: var(--card-bg);
-      border-radius: 16px;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
       overflow: hidden;
+      border: 1px solid var(--card-border);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: pointer;
-      position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(99, 102, 241, 0.5);
+      transform: translateY(-10px);
+      border-color: rgba(99, 102, 241, 0.4);
       box-shadow: 0 20px 40px -15px var(--accent-glow);
     }
 
     .card-thumb-wrapper {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      position: relative;
       background: #000;
     }
 
@@ -87,95 +185,125 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .card:hover .card-thumb {
-      transform: scale(1.06);
+      transform: scale(1.08);
+    }
+
+    .card-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top, rgba(9, 10, 15, 0.8) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .card:hover .card-overlay {
+      opacity: 1;
+    }
+
+    .view-text {
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .card-info {
       padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
     .card-info h3 {
       font-size: 1.3rem;
-      font-weight: 600;
-      color: var(--text-main);
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
     .card-info p {
       color: var(--text-muted);
       font-size: 0.95rem;
+      margin-bottom: 16px;
     }
 
     .tag-container {
       display: flex;
       gap: 8px;
-      margin-top: 6px;
+      flex-wrap: wrap;
     }
 
     .tag {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
       padding: 4px 12px;
-      border-radius: 20px;
+      border-radius: 8px;
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.5px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* Modal Styling */
+    /* Modal / Popup */
     .modal {
       display: none;
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.9);
-      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(16px);
       justify-content: center;
       align-items: center;
       z-index: 1000;
-      padding: 30px 20px;
+      padding: 20px;
     }
 
     .modal-content {
-      background-color: var(--card-bg);
-      border-radius: 20px;
-      max-width: 1000px;
+      background: #11131c;
+      border-radius: 24px;
+      max-width: 1100px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
       padding: 40px;
       position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
     }
 
     .close-btn {
       position: absolute;
       top: 25px;
       right: 30px;
-      font-size: 28px;
+      font-size: 24px;
       color: var(--text-muted);
       cursor: pointer;
-      transition: color 0.2s;
+      background: rgba(255, 255, 255, 0.05);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
     }
 
-    .close-btn:hover { color: #fff; }
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
 
     .modal-header {
       margin-bottom: 30px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--card-border);
       padding-bottom: 20px;
     }
 
-    .modal-header h2 { font-size: 2rem; font-weight: 700; margin-bottom: 6px; }
+    .modal-header h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; }
     .modal-header p { color: var(--text-muted); font-size: 1rem; }
 
     .render-gallery {
@@ -186,101 +314,140 @@
 
     .render-item img {
       width: 100%;
-      border-radius: 12px;
+      border-radius: 16px;
       display: block;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
     }
 
     .render-label {
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-top: 10px;
+      margin-top: 12px;
       font-weight: 600;
       letter-spacing: 1px;
       text-transform: uppercase;
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 0 20px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--card-border);
+      margin-top: 80px;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>3D Portfolio</h1>
-    <p>3D Modeling • Game Assets • Rigs</p>
-  </header>
-
-  <main class="portfolio-grid">
+  <div class="container">
     
-    <!-- PROJECT 1 -->
-    <div class="card" onclick="openModal('project1')">
-      <div class="card-thumb-wrapper">
-        <img src="Screenshot_20260802_144607_Chrome.webp" class="card-thumb" alt="Tactical Rig">
+    <header>
+      <div class="status-badge">
+        <span class="status-dot"></span> Open voor Commissies
       </div>
-      <div class="card-info">
-        <h3>Tactical Vest Rig</h3>
-        <p>Gedetailleerd 3D vest model voor personages.</p>
-        <div class="tag-container">
-          <span class="tag">Blender</span>
-          <span class="tag">Roblox</span>
-        </div>
+      <h1>3D Artist & Developer</h1>
+      <p>Gespecialiseerd in Roblox assets, hard-surface modeling en game-ready 3D modellen.</p>
+      
+      <div class="cta-buttons">
+        <a href="#portfolio" class="btn btn-primary"><i class="fa-solid fa-fire"></i> Bekijk Werk</a>
       </div>
+    </header>
+
+    <!-- Filter Menu -->
+    <div class="filter-menu" id="portfolio">
+      <button class="filter-btn active" onclick="filterSelection('all')">Alles</button>
+      <button class="filter-btn" onclick="filterSelection('roblox')">Roblox Assets</button>
+      <button class="filter-btn" onclick="filterSelection('lowpoly')">Low Poly</button>
     </div>
 
-    <!-- PROJECT 2 -->
-    <div class="card" onclick="openModal('project2')">
-      <div class="card-thumb-wrapper">
-        <img src="Screenshot_20260802_145220_Discord.webp" class="card-thumb" alt="Pet Models">
-      </div>
-      <div class="card-info">
-        <h3>Low-Poly Pets</h3>
-        <p>Set van stylized 3D pets met hoorns en vleugels.</p>
-        <div class="tag-container">
-          <span class="tag">Low Poly</span>
-          <span class="tag">Asset Pack</span>
+    <!-- Portfolio Grid -->
+    <main class="portfolio-grid">
+      
+      <!-- PROJECT 1 -->
+      <div class="card filter-item roblox" onclick="openModal('project1')">
+        <div class="card-thumb-wrapper">
+          <img src="Screenshot_20260802_144607_Chrome.webp" class="card-thumb" alt="Tactical Rig">
+          <div class="card-overlay">
+            <span class="view-text"><i class="fa-solid fa-expand"></i> Bekijk Details</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3>Tactical Vest Rig</h3>
+          <p>Gedetailleerd 3D vest model voor personages.</p>
+          <div class="tag-container">
+            <span class="tag">Blender</span>
+            <span class="tag">Roblox</span>
+          </div>
         </div>
       </div>
-    </div>
 
-  </main>
+      <!-- PROJECT 2 -->
+      <div class="card filter-item lowpoly" onclick="openModal('project2')">
+        <div class="card-thumb-wrapper">
+          <img src="Screenshot_20260802_145220_Discord.webp" class="card-thumb" alt="Pet Models">
+          <div class="card-overlay">
+            <span class="view-text"><i class="fa-solid fa-expand"></i> Bekijk Details</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3>Low-Poly Pets Collection</h3>
+          <p>Set van stylized 3D pets met hoorns en vleugels.</p>
+          <div class="tag-container">
+            <span class="tag">Low Poly</span>
+            <span class="tag">Asset Pack</span>
+          </div>
+        </div>
+      </div>
 
-  <!-- POP-UP MODAL VOOR PROJECT 1 -->
+    </main>
+
+    <footer>
+      <p>© 2026 3D Portfolio • Gebouwd met GitHub Pages</p>
+    </footer>
+
+  </div>
+
+  <!-- POP-UP MODAL PROJECT 1 -->
   <div id="project1" class="modal" onclick="closeOnBackground(event, 'project1')">
     <div class="modal-content">
       <span class="close-btn" onclick="closeModal('project1')">&times;</span>
       
       <div class="modal-header">
         <h2>Tactical Vest Rig</h2>
-        <p>Gemaakt met Blender | Geschikt voor game assets</p>
+        <p>Software: Blender • In-game Ready Asset</p>
       </div>
 
       <div class="render-gallery">
         <div class="render-item">
           <img src="Screenshot_20260802_144607_Chrome.webp" alt="Tactical Vest Render">
-          <div class="render-label">Vooraanzicht</div>
+          <div class="render-label">Vooraanzicht Render</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- POP-UP MODAL VOOR PROJECT 2 -->
+  <!-- POP-UP MODAL PROJECT 2 -->
   <div id="project2" class="modal" onclick="closeOnBackground(event, 'project2')">
     <div class="modal-content">
       <span class="close-btn" onclick="closeModal('project2')">&times;</span>
       
       <div class="modal-header">
         <h2>Low-Poly Pets Collection</h2>
-        <p>Gemaakt met Blender | Clean topology</p>
+        <p>Software: Blender • Optimized Topology</p>
       </div>
 
       <div class="render-gallery">
         <div class="render-item">
           <img src="Screenshot_20260802_145220_Discord.webp" alt="Pets Render">
-          <div class="render-label">Overzicht Renders</div>
+          <div class="render-label">Overzicht Render</div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    // Modal Functions
     function openModal(id) {
       document.getElementById(id).style.display = 'flex';
       document.body.style.overflow = 'hidden';
@@ -295,6 +462,23 @@
       if (event.target.classList.contains('modal')) {
         closeModal(id);
       }
+    }
+
+    // Category Filter System
+    function filterSelection(category) {
+      const items = document.querySelectorAll('.filter-item');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
     }
   </script>
 
