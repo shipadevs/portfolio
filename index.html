@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Artwork & Portfolio</title>
+  <title>3D Portfolio</title>
   <style>
     :root {
       --bg-color: #121214;
@@ -177,21 +177,21 @@
     
     <!-- PROJECT 1 -->
     <div class="card" onclick="openModal('project1')">
-      <img src="images/project1/thumb.png" class="card-thumb" alt="Project 1 Thumbnail">
+      <img src="Screenshot_20260802_144607_Chrome.webp" class="card-thumb" alt="Project 1 Thumbnail">
       <div class="card-info">
-        <h3>Sci-Fi Weapon Asset</h3>
-        <p>Klik voor alle aanzichten & wireframes</p>
-        <span class="tag">Blender / Substance</span>
+        <h3>Project 1</h3>
+        <p>Klik om alle aanzichten te bekijken</p>
+        <span class="tag">3D Model</span>
       </div>
     </div>
 
-    <!-- PROJECT 2 (Kopieer dit blok om extra projecten toe te voegen) -->
+    <!-- PROJECT 2 -->
     <div class="card" onclick="openModal('project2')">
-      <img src="images/project2/thumb.png" class="card-thumb" alt="Project 2 Thumbnail">
+      <img src="Screenshot_20260802_145220_Discord.webp" class="card-thumb" alt="Project 2 Thumbnail">
       <div class="card-info">
-        <h3>Character Bust</h3>
-        <p>High-poly sculpt & bake test</p>
-        <span class="tag">ZBrush / Blender</span>
+        <h3>Project 2</h3>
+        <p>Klik om alle aanzichten te bekijken</p>
+        <span class="tag">3D Model</span>
       </div>
     </div>
 
@@ -203,26 +203,14 @@
       <span class="close-btn" onclick="closeModal('project1')">&times;</span>
       
       <div class="modal-header">
-        <h2>Sci-Fi Weapon Asset</h2>
-        <p>Software: Blender & Substance Painter | Polycount: 14.500 Tris</p>
+        <h2>Project 1</h2>
+        <p>Detail weergave</p>
       </div>
 
       <div class="render-gallery">
         <div class="render-item">
-          <img src="images/project1/beauty.png" alt="Beauty Render">
-          <div class="render-label">Beauty Render (Final)</div>
-        </div>
-        <div class="render-item">
-          <img src="images/project1/back.png" alt="Back View">
-          <div class="render-label">Achterzijde & Details</div>
-        </div>
-        <div class="render-item">
-          <img src="images/project1/wireframe.png" alt="Wireframe">
-          <div class="render-label">Wireframe / Topology</div>
-        </div>
-        <div class="render-item">
-          <img src="images/project1/clay.png" alt="Clay Pass">
-          <div class="render-label">Clay Pass</div>
+          <img src="Screenshot_20260802_144607_Chrome.webp" alt="Beauty Render">
+          <div class="render-label">Aanzicht 1</div>
         </div>
       </div>
     </div>
@@ -234,18 +222,14 @@
       <span class="close-btn" onclick="closeModal('project2')">&times;</span>
       
       <div class="modal-header">
-        <h2>Character Bust</h2>
-        <p>Software: ZBrush & Blender | High-poly Sculpt</p>
+        <h2>Project 2</h2>
+        <p>Detail weergave</p>
       </div>
 
       <div class="render-gallery">
         <div class="render-item">
-          <img src="images/project2/beauty.png" alt="Beauty Render">
-          <div class="render-label">Front Render</div>
-        </div>
-        <div class="render-item">
-          <img src="images/project2/wireframe.png" alt="Wireframe">
-          <div class="render-label">Topology</div>
+          <img src="Screenshot_20260802_145220_Discord.webp" alt="Beauty Render">
+          <div class="render-label">Aanzicht 1</div>
         </div>
       </div>
     </div>
@@ -254,7 +238,7 @@
   <script>
     function openModal(id) {
       document.getElementById(id).style.display = 'flex';
-      document.body.style.overflow = 'hidden'; // Voorkomt scrollen van achtergrond
+      document.body.style.overflow = 'hidden';
     }
 
     function closeModal(id) {
